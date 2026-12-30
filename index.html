@@ -1,0 +1,5 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>NoAd 一键导入</title></head><body><script>
+var map={noad:"https://raw.githubusercontent.com/sngxpro3/NoAd/main/noad.lpx",fawvw:"https://raw.githubusercontent.com/sngxpro3/NoAd/main/fawvw/fawvw-splash.lpx",zhibo8:"https://raw.githubusercontent.com/sngxpro3/NoAd/main/zhibo8/zhibo8-ad.lpx"};
+var p=new URLSearchParams(location.search).get("p")||"noad";
+location.href="loon://import?plugin="+encodeURIComponent(map[p]||map.noad);
+</script></body></html>

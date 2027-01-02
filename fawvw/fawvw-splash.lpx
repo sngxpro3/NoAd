@@ -1,12 +1,16 @@
 #!name=一汽大众去开屏广告
-#!desc=过滤 oneapp-api getBoothList 中的 MEB开屏广告位（VWAPP_MEB_OPEN_SCREEN_ADS）| 频道 @sngxpost
+#!desc=过滤 oneapp-api getBoothList 中的开屏广告位，声明式 Rewrite 版 | 频道 @sngxpost
 #!author=少年歌行 pro
 #!author-channel=https://t.me/sngxpost
 #!homepage=https://t.me/sngxpost
-#!date=2026-12-31 01:07:00
+#!loon_version=3.5.1(998)
+#!date=2027-01-02 10:35:00
 
-[Script]
-http-response ^https://oneapp-api\.faw-vw\.com/content/booth/getBoothList script-path=https://raw.githubusercontent.com/sngxpro3/NoAd/main/fawvw/fawvw-splash.js?v=3, requires-body=true, timeout=10, tag=一汽大众去开屏
+[Argument]
+enabled = switch,true,type=boolean,tag=启用
+
+[Rewrite]
+response if ${enabled} == true && ${url} ~= /^https:\/\/oneapp-api\.faw-vw\.com\/content\/booth\/getBoothList/i then response.json.jq("if (.data | type) == \"array\" then .data |= map(select(((.contentInfo.showPositionCode // \"\") | contains(\"OPEN_SCREEN\")) | not)) | .total = (.data | length) else . end")
 
 [MITM]
 hostname = oneapp-api.faw-vw.com
